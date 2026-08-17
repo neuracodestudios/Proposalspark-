@@ -74,7 +74,10 @@ export class ClaudeProvider implements ModelProvider {
       stop_reason?: string;
     };
 
-    const text = json.content?.find((block) => block.type === "text")?.text;
+    const text = json.content
+      ?.filter((block) => block.type === "text")
+      .map((block) => block.text ?? "")
+      .join("");
     if (!text) {
       throw new ModelUnavailableError("Claude response had no text content.", json);
     }
